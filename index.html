@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEROX LABS — Cyfrowa Architektura &amp; Płynne Systemy</title>
+  <meta name="description" content="AEROX LABS — studio creative-tech. We create a space for your company: audyt i architektura procesów, aplikacje szyte od zera oraz ciągły rozwój." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="shader.js"></script>
+  <script defer src="flower3d.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <!-- Global SVG Filters & Glossy Black Liquid Chrome Gradients -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Pure Glossy Black Liquid Chrome Vertical Gradient -->
+      <linearGradient id="hero-chrome-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#05070A" />
+        <stop offset="30%" stop-color="#14181F" />
+        <stop offset="46%" stop-color="#2B323E" />
+        <stop offset="60%" stop-color="#05070A" />
+        <stop offset="100%" stop-color="#000000" />
+      </linearGradient>
+
+      <!-- Hero Liquid Chrome Filter: Gooey Fusion + Cursor Wave + Crisp White/Silver Speculars -->
+      <filter id="hero-chrome-ripple" x="-12%" y="-18%" width="124%" height="150%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.9" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 22 -9" result="goo" />
+        <feTurbulence id="hero-wave-turb" type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="3" result="noise" />
+        <feDisplacementMap id="hero-wave-disp" in="goo" in2="noise" scale="0.4" xChannelSelector="R" yChannelSelector="G" result="waved" />
+        <feGaussianBlur in="waved" stdDeviation="2.0" result="bevelBlur" />
+        <feSpecularLighting in="bevelBlur" surfaceScale="5" specularConstant="1.25" specularExponent="28"
+          lighting-color="#E2E8F0" result="specSilver">
+          <fePointLight id="hero-light-1" x="620" y="-80" z="240" />
+        </feSpecularLighting>
+        <feComposite in="specSilver" in2="waved" operator="in" result="specSilverClip" />
+        <feSpecularLighting in="bevelBlur" surfaceScale="6" specularConstant="1.75" specularExponent="56"
+          lighting-color="#FFFFFF" result="specWhite">
+          <fePointLight id="hero-light-2" x="540" y="-40" z="200" />
+        </feSpecularLighting>
+        <feComposite in="specWhite" in2="waved" operator="in" result="specWhiteClip" />
+        <feMerge>
+          <feMergeNode in="waved" />
+          <feMergeNode in="specSilverClip" />
+          <feMergeNode in="specWhiteClip" />
+        </feMerge>
+      </filter>
+
+      <!-- Matching White Mask for Hero Dynamic Mirror Light Glints -->
+      <filter id="hero-chrome-mask-goo" x="-12%" y="-18%" width="124%" height="150%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.9" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 22 -9" result="goo" />
+        <feFlood flood-color="#FFFFFF" result="white" />
+        <feComposite in="white" in2="goo" operator="in" />
+      </filter>
+
+      <!-- Pure White / Silver Specular Reflection Sweeps Inside Black Chrome -->
+      <linearGradient id="sky-glint-1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+        <stop offset="36%" stop-color="#E2E8F0" stop-opacity="0.14" />
+        <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.52" />
+        <stop offset="56%" stop-color="#CBD5E1" stop-opacity="0.2" />
+        <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0" />
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+      </linearGradient>
+
+      <linearGradient id="sky-glint-2" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+        <stop offset="40%" stop-color="#F1F5F9" stop-opacity="0.15" />
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.44" />
+        <stop offset="60%" stop-color="#CBD5E1" stop-opacity="0.14" />
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+      </linearGradient>
+
+      <!-- Section Heading Organic Drips: Pure Glossy Black Chrome -->
+      <linearGradient id="chrome-drip-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#05070A" />
+        <stop offset="36%" stop-color="#1B2028" />
+        <stop offset="50%" stop-color="#384152" />
+        <stop offset="68%" stop-color="#05070A" />
+        <stop offset="100%" stop-color="#000000" />
+      </linearGradient>
+
+      <linearGradient id="chrome-glint-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82" />
+        <stop offset="55%" stop-color="#E2E8F0" stop-opacity="0.42" />
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Full-Page Liquid White & Baby Blue Orbs / Dripping Spheres -->
+  <canvas id="liquid-orbs-canvas" class="liquid-orbs-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimalist Top Navigation with Product Tabs & Dropdowns -->
+  <header class="site-nav">
+    <a href="#hero" class="nav-brand" aria-label="AEROX LABS — Góra strony">AEROX LABS</a>
+
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Otwórz menu">
+      MENU
+    </button>
+
+    <nav id="main-nav" class="nav-links" aria-label="Nawigacja główna">
+      <a href="#kreacja" class="nav-link"><span class="nav-dot" aria-hidden="true"></span>PRODUKTY</a>
+
+      <div class="nav-item has-dropdown">
+        <a href="#produkt-audyty" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          <span class="nav-dot" aria-hidden="true"></span>SYSTEMY AUDYTOWE <span class="nav-caret" aria-hidden="true">▾</span>
+        </a>
+        <div class="nav-dropdown" role="menu">
+          <a href="#produkt-audyty" class="nav-dropdown-link" role="menuitem" data-target-band="produkt-audyty" data-variant="5s">
+            <span class="nav-dd-title">Audyt 5S</span>
+            <span class="nav-dd-sub">Standaryzacja i organizacja stanowisk</span>
+          </a>
+          <a href="#produkt-audyty" class="nav-dropdown-link" role="menuitem" data-target-band="produkt-audyty" data-variant="lean">
+            <span class="nav-dd-title">LEAN &amp; Gemba</span>
+            <span class="nav-dd-sub">Eliminacja strat i ciągłe doskonalenie</span>
+          </a>
+          <a href="#produkt-audyty" class="nav-dropdown-link" role="menuitem" data-target-band="produkt-audyty" data-variant="ehs">
+            <span class="nav-dd-title">EHS / BHP</span>
+            <span class="nav-dd-sub">Bezpieczeństwo pracy i obchody kontrolne</span>
+          </a>
+          <a href="#produkt-audyty" class="nav-dropdown-link" role="menuitem" data-target-band="produkt-audyty" data-variant="aviation">
+            <span class="nav-dd-title">Aviation Industry</span>
+            <span class="nav-dd-sub">Zgodność lotnicza i kontrole techniczne</span>
+          </a>
+          <a href="#produkt-audyty" class="nav-dropdown-link" role="menuitem" data-target-band="produkt-audyty" data-variant="jakosc">
+            <span class="nav-dd-title">Kontrola Jakości</span>
+            <span class="nav-dd-sub">Audyty procesów i produkcji</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-item has-dropdown">
+        <a href="#produkt-aplikacje" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          <span class="nav-dot" aria-hidden="true"></span>APLIKACJE &amp; STRONY <span class="nav-caret" aria-hidden="true">▾</span>
+        </a>
+        <div class="nav-dropdown" role="menu">
+          <a href="#produkt-aplikacje" class="nav-dropdown-link" role="menuitem" data-target-band="produkt-aplikacje" data-variant="firma">
+            <span class="nav-dd-title">Dla Twojej Firmy</span>
+            <span class="nav-dd-sub">Dedykowane aplikacje i strony firmowe</span>
+          </a>
+          <a href="#produkt-aplikacje" class="nav-dropdown-link" role="menuitem" data-target-band="produkt-aplikacje" data-variant="wydarzenie">
+            <span class="nav-dd-title">Pod Twoje Wydarzenie</span>
+            <span class="nav-dd-sub">Strony i aplikacje eventowe</span>
+          </a>
+          <a href="#produkt-aplikacje" class="nav-dropdown-link" role="menuitem" data-target-band="produkt-aplikacje" data-variant="utrzymanie">
+            <span class="nav-dd-title">Wdrożenie &amp; Utrzymanie</span>
+            <span class="nav-dd-sub">Hosting, aktualizacje i rozwój systemu</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="#manifest" class="nav-link"><span class="nav-dot" aria-hidden="true"></span>MANIFEST</a>
+      <a href="#kontakt" class="nav-link"><span class="nav-dot" aria-hidden="true"></span>KONTAKT</a>
+    </nav>
+  </header>
+
+  <!-- SECTION 00: HERO (100vh Baby Blue Sky, Clouds, 3D Rotating Chrome Flower & Black Chrome Logo) -->
+  <section id="hero" class="hero" aria-label="AEROX LABS — Strona główna">
+    <canvas id="sky-canvas" class="hero-sky-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-sculpture">
+      <!-- Large 3D Sculptural Rotating Liquid-Chrome Flower -->
+      <div class="flower-3d-stage" aria-hidden="true">
+        <canvas id="flower-3d-canvas" class="flower-3d-canvas"></canvas>
+      </div>
+
+      <!-- Glossy Black Liquid Chrome AEROX LABS Wordmark with Mirror Glints & Long Organic Drips -->
+      <h1 class="sr-only">AEROX LABS</h1>
+      <svg class="hero-logo-svg" viewBox="0 0 1320 370" role="img" aria-label="AEROX LABS">
+        <defs>
+          <g id="hero-aerox-shapes">
+            <text x="660" y="168" text-anchor="middle"
+              font-family="'Syne', 'Space Grotesk', sans-serif"
+              font-weight="800" font-size="122" letter-spacing="2">AEROX LABS</text>
+
+            <!-- Longer Organic Dripping Black Liquid Metal Tears & Detached Beads -->
+            <path class="hero-drip" data-x="226"
+              d="M218,160 C223,194 219,238 226,268 C231,284 239,281 238,264 C237,234 231,192 236,160 Z" />
+            <circle class="hero-bead" data-x="230" cx="230" cy="300" r="6" />
+
+            <path class="hero-drip" data-x="354"
+              d="M346,160 C350,204 346,258 355,296 C360,312 369,309 368,290 C366,253 359,202 364,160 Z" />
+            <circle class="hero-bead" data-x="359" cx="359" cy="330" r="5.5" />
+
+            <path class="hero-drip" data-x="486"
+              d="M478,160 C482,190 480,224 486,246 C491,259 498,256 497,242 C496,219 491,188 495,160 Z" />
+
+            <path class="hero-drip" data-x="606"
+              d="M598,161 C602,208 598,268 607,306 C613,324 622,320 620,300 C618,262 612,205 617,161 Z" />
+            <circle class="hero-bead" data-x="612" cx="612" cy="340" r="7" />
+
+            <path class="hero-drip" data-x="784"
+              d="M776,160 C780,196 777,236 784,262 C789,276 796,273 795,258 C794,232 789,194 794,160 Z" />
+
+            <path class="hero-drip" data-x="942"
+              d="M934,160 C938,202 934,254 943,288 C948,304 957,300 955,282 C953,248 947,198 952,160 Z" />
+            <circle class="hero-bead" data-x="948" cx="948" cy="320" r="5.5" />
+
+            <path class="hero-drip" data-x="1092"
+              d="M1084,160 C1088,195 1086,236 1093,262 C1098,276 1105,273 1104,257 C1103,231 1097,192 1102,160 Z" />
+          </g>
+
+          <mask id="hero-chrome-mask">
+            <g filter="url(#hero-chrome-mask-goo)">
+              <use href="#hero-aerox-shapes" fill="#FFFFFF" />
+            </g>
+          </mask>
+        </defs>
+
+        <!-- Soft Obsidian Depth Shadow -->
+        <g opacity="0.16" transform="translate(0, 12)" filter="url(#hero-chrome-mask-goo)">
+          <use href="#hero-aerox-shapes" fill="#05070A" />
+        </g>
+
+        <!-- Glossy Black Liquid Chrome Body + Ripple & Crisp White Speculars -->
+        <use href="#hero-aerox-shapes" fill="url(#hero-chrome-grad)" filter="url(#hero-chrome-ripple)" />
+
+        <!-- Dynamic Mirror Glints Clipped Inside Letters & Hanging Drips -->
+        <g mask="url(#hero-chrome-mask)">
+          <g id="hero-glint-group" class="hero-glint-group">
+            <rect x="-120" y="-20" width="1560" height="390" fill="url(#sky-glint-1)" transform="rotate(-12 660 180)" />
+            <rect x="-80" y="10" width="1480" height="310" fill="url(#sky-glint-2)" transform="rotate(9 660 180)" />
+            <ellipse cx="500" cy="96" rx="340" ry="18" fill="#FFFFFF" opacity="0.3" transform="rotate(-4 500 96)" />
+            <ellipse cx="870" cy="122" rx="280" ry="14" fill="#F1F5F9" opacity="0.24" transform="rotate(5 870 122)" />
+            <!-- Crisp White Specular Streaks on Longer Hanging Drips -->
+            <ellipse cx="226" cy="222" rx="2.2" ry="26" fill="#FFFFFF" opacity="0.72" />
+            <ellipse cx="355" cy="240" rx="2.5" ry="34" fill="#FFFFFF" opacity="0.75" />
+            <ellipse cx="608" cy="248" rx="2.6" ry="38" fill="#FFFFFF" opacity="0.78" />
+            <ellipse cx="943" cy="236" rx="2.4" ry="32" fill="#FFFFFF" opacity="0.74" />
+          </g>
+        </g>
+      </svg>
+
+      <p class="hero-tagline">We create a space for your company</p>
+    </div>
+
+    <!-- Unmistakable Animated Scroll Cue -->
+    <a href="#manifest" class="scroll-indicator" aria-label="Przewiń w dół, aby odkryć więcej">
+      <span class="scroll-mouse" aria-hidden="true">
+        <span class="scroll-mouse-dot"></span>
+      </span>
+      <span class="scroll-text">PRZEWIŃ W DÓŁ</span>
+      <svg class="scroll-chevrons" viewBox="0 0 24 22" width="18" height="16" aria-hidden="true">
+        <path class="chev chev-1" d="M4 4 L12 11 L20 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="chev chev-2" d="M4 12 L12 19 L20 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- BELOW THE FOLD: AIRY WHITE & DELICATE BABY BLUE SPACE -->
+  <main class="sky-realm">
+    <div class="sky-clouds-ambient" aria-hidden="true">
+      <span class="ambient-cloud ambient-cloud--1"></span>
+      <span class="ambient-cloud ambient-cloud--2"></span>
+      <span class="ambient-cloud ambient-cloud--3"></span>
+    </div>
+
+    <!-- SECTION 01: MANIFEST / KIM JESTEŚMY -->
+    <section id="manifest" class="section manifest">
+      <div class="section-inner">
+        <span class="section-index reveal-fluid">01 — MANIFEST</span>
+
+        <div class="chrome-heading-wrap">
+          <h2 class="chrome-heading">
+            <span class="chrome-line">
+              <span class="chrome-text">PROJEKTUJEMY</span>
+              <svg class="heading-drips" viewBox="0 0 600 68" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M52,0 C57,22 53,46 60,59 C63,65 69,63 68,54 C67,40 62,20 67,0 Z" fill="url(#chrome-drip-grad)" />
+                <ellipse cx="61" cy="28" rx="1.8" ry="13" fill="url(#chrome-glint-grad)" />
+                <path d="M236,0 C240,18 238,38 244,48 C247,53 252,51 251,43 C250,31 246,16 250,0 Z" fill="url(#chrome-drip-grad)" />
+                <ellipse cx="245" cy="22" rx="1.6" ry="10" fill="url(#chrome-glint-grad)" />
+                <path d="M446,0 C452,24 448,50 455,63 C459,68 465,65 464,56 C462,40 457,20 462,0 Z" fill="url(#chrome-drip-grad)" />
+                <ellipse cx="456" cy="29" rx="1.9" ry="14" fill="url(#chrome-glint-grad)" />
+              </svg>
+            </span>
+            <span class="chrome-line">
+              <span class="chrome-text">SYSTEMY, KTÓRE</span>
+              <svg class="heading-drips" viewBox="0 0 640 72" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M84,0 C89,22 85,46 92,58 C95,64 101,62 100,53 C99,39 94,20 99,0 Z" fill="url(#chrome-drip-grad)" />
+                <ellipse cx="93" cy="27" rx="1.8" ry="13" fill="url(#chrome-glint-grad)" />
+                <path d="M358,0 C363,24 359,51 366,64 C370,70 376,67 375,57 C373,41 368,20 374,0 Z" fill="url(#chrome-drip-grad)" />
+                <circle cx="370" cy="70" r="3" fill="url(#chrome-drip-grad)" />
+                <ellipse cx="367" cy="30" rx="1.9" ry="14" fill="url(#chrome-glint-grad)" />
+                <path d="M542,0 C546,17 544,36 549,45 C552,50 557,48 556,41 C555,30 552,15 556,0 Z" fill="url(#chrome-drip-grad)" />
+              </svg>
+            </span>
+            <span class="chrome-line">
+              <span class="chrome-text">PŁYNĄ</span>
+              <svg class="heading-drips heading-drips--short" viewBox="0 0 320 74" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M62,0 C68,24 64,52 71,65 C75,71 81,68 80,58 C78,42 73,20 78,0 Z" fill="url(#chrome-drip-grad)" />
+                <ellipse cx="72" cy="30" rx="2" ry="15" fill="url(#chrome-glint-grad)" />
+                <path d="M214,0 C219,20 216,42 222,54 C225,59 231,57 230,49 C229,36 224,18 229,0 Z" fill="url(#chrome-drip-grad)" />
+                <ellipse cx="223" cy="25" rx="1.8" ry="12" fill="url(#chrome-glint-grad)" />
+              </svg>
+            </span>
+          </h2>
+        </div>
+
+        <div class="manifest-copy reveal-fluid">
+          <p class="manifest-lead">
+            Wchodzimy w środek operacyjnego chaosu i odlewamy z niego intuicyjne, szyte na miarę oprogramowanie — bez sztywnych szablonów i zbędnego tarcia.
+          </p>
+          <p class="manifest-sub">
+            AEROX LABS to pracownia cyfrowej architektury. Łączymy głębokie zrozumienie procesów w firmie z rzemiosłem inżynierskim i czystą estetyką, tworząc narzędzia, do których zespół dopasowuje się z lekkością.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: GOTOWE PRODUKTY (2 Concrete Ready-to-Deploy Products) -->
+    <section id="kreacja" class="section services">
+      <div class="section-inner">
+        <span class="section-index reveal-fluid">02 — PRODUKTY</span>
+
+        <div class="chrome-heading-wrap">
+          <h2 class="chrome-heading">
+            <span class="chrome-line">
+              <span class="chrome-text">GOTOWE PRODUKTY</span>
+              <svg class="heading-drips" viewBox="0 0 600 72" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M68,0 C74,23 70,48 77,61 C81,67 87,64 86,55 C84,40 79,19 84,0 Z" fill="url(#chrome-drip-grad)" />
+                <ellipse cx="78" cy="28" rx="1.9" ry="13" fill="url(#chrome-glint-grad)" />
+                <path d="M294,0 C299,25 295,52 303,65 C307,71 313,68 312,58 C310,42 305,20 310,0 Z" fill="url(#chrome-drip-grad)" />
+                <ellipse cx="304" cy="30" rx="2" ry="15" fill="url(#chrome-glint-grad)" />
+                <path d="M488,0 C493,19 490,39 496,50 C499,55 505,53 504,45 C503,33 498,17 503,0 Z" fill="url(#chrome-drip-grad)" />
+              </svg>
+            </span>
+          </h2>
+        </div>
+
+        <div class="craft-list" role="list">
+          <!-- Product 01: Aplikacja & Strona pod Firmę lub Wydarzenie -->
+          <article id="produkt-aplikacje" class="craft-band reveal-fluid" data-band="bespoke" tabindex="0" role="button" aria-expanded="false">
+            <div class="craft-sheen" aria-hidden="true"></div>
+            <div class="craft-header">
+              <span class="craft-num">01</span>
+              <div class="craft-title-block">
+                <span class="product-meta">WDROŻENIE &amp; UTRZYMANIE · FIRMY &amp; WYDARZENIA</span>
+                <h3 class="craft-title">Aplikacja &amp; Strona pod Firmę lub Wydarzenie</h3>
+                <p class="craft-desc">
+                  Kompleksowe wdrożenie i stałe utrzymanie dedykowanej aplikacji lub strony internetowej — dopasowanej pod Twoją firmę, markę albo konkretne wydarzenie. Zapewniamy projekt, kodowanie, hosting, aktualizacje oraz ciągły rozwój systemu.
+                </p>
+                <div class="product-variants" role="group" aria-label="Warianty produktu Aplikacje i Strony">
+                  <button type="button" class="variant-chip is-selected" data-variant="firma">Dla Twojej Firmy</button>
+                  <button type="button" class="variant-chip" data-variant="wydarzenie">Pod Twoje Wydarzenie</button>
+                  <button type="button" class="variant-chip" data-variant="utrzymanie">Wdrożenie &amp; Utrzymanie</button>
+                </div>
+                <p class="product-variant-note">
+                  Dedykowane strony, panele klienta oraz aplikacje webowe i mobilne szyte pod procesy Twojej firmy.
+                </p>
+                <div class="product-actions">
+                  <a href="#kontakt" class="product-cta" data-inquiry="Aplikacja / Strona — Dla Twojej Firmy">SKONTAKTUJ SIĘ →</a>
+                  <span class="product-pricing-note">Wycena indywidualna</span>
+                </div>
+              </div>
+              <span class="craft-orb" aria-hidden="true"></span>
+            </div>
+            <div class="craft-visual" aria-hidden="true">
+              <div class="craft-visual-inner">
+                <div class="craft-canvas-stage">
+                  <canvas class="craft-visual-canvas" data-visual="bespoke"></canvas>
+                  <div class="craft-whisper">Firmy &nbsp;·&nbsp; Wydarzenia &nbsp;·&nbsp; Aplikacje &amp; Strony &nbsp;·&nbsp; Hosting &amp; Rozwój</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 02: System do Audytów -->
+          <article id="produkt-audyty" class="craft-band reveal-fluid" data-band="audit" tabindex="0" role="button" aria-expanded="false">
+            <div class="craft-sheen" aria-hidden="true"></div>
+            <div class="craft-header">
+              <span class="craft-num">02</span>
+              <div class="craft-title-block">
+                <span class="product-meta">GOTOWA PLATFORMA · PRZEMYSŁ &amp; LOTNICTWO</span>
+                <h3 class="craft-title">System do Audytów (5S, LEAN, EHS, Aviation)</h3>
+                <p class="craft-desc">
+                  Gotowy, konfigurowalny system do prowadzenia audytów operacyjnych i kontroli standardów — stworzony dla 5S, LEAN, EHS, branży lotniczej (Aviation Industry) oraz zakładów produkcyjnych. Cyfrowe checklisty, obieg działań korygujących i pełna kontrola wdrożeń.
+                </p>
+                <div class="product-variants" role="group" aria-label="Rodzaje audytów">
+                  <button type="button" class="variant-chip is-selected" data-variant="5s">Audyt 5S</button>
+                  <button type="button" class="variant-chip" data-variant="lean">LEAN &amp; Gemba</button>
+                  <button type="button" class="variant-chip" data-variant="ehs">EHS / BHP</button>
+                  <button type="button" class="variant-chip" data-variant="aviation">Aviation Industry</button>
+                  <button type="button" class="variant-chip" data-variant="jakosc">Kontrola Jakości</button>
+                </div>
+                <p class="product-variant-note">
+                  Standaryzacja stanowisk, obchody stref produkcyjnych oraz dokumentacja fotograficzna niezgodności 5S.
+                </p>
+                <div class="product-actions">
+                  <a href="#kontakt" class="product-cta" data-inquiry="System do Audytów — Audyt 5S">SKONTAKTUJ SIĘ →</a>
+                  <span class="product-pricing-note">Wycena indywidualna</span>
+                </div>
+              </div>
+              <span class="craft-orb" aria-hidden="true"></span>
+            </div>
+            <div class="craft-visual" aria-hidden="true">
+              <div class="craft-visual-inner">
+                <div class="craft-canvas-stage">
+                  <canvas class="craft-visual-canvas" data-visual="audit"></canvas>
+                  <div class="craft-whisper">5S &nbsp;·&nbsp; LEAN &nbsp;·&nbsp; EHS &nbsp;·&nbsp; Aviation Industry &nbsp;·&nbsp; Jakość &amp; Produkcja</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: KONTAKT -->
+    <section id="kontakt" class="section contact">
+      <div class="section-inner contact-inner">
+        <span class="section-index reveal-fluid">03 — KONTAKT</span>
+
+        <div class="chrome-heading-wrap">
+          <h2 class="chrome-heading">
+            <span class="chrome-line">
+              <span class="chrome-text">POROZMAWIAJMY</span>
+              <svg class="heading-drips" viewBox="0 0 620 72" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M92,0 C98,23 94,48 101,61 C105,67 111,64 110,55 C108,40 103,19 108,0 Z" fill="url(#chrome-drip-grad)" />
+                <ellipse cx="102" cy="28" rx="1.9" ry="13" fill="url(#chrome-glint-grad)" />
+                <path d="M352,0 C357,24 353,51 361,64 C365,70 371,67 370,57 C368,41 363,20 368,0 Z" fill="url(#chrome-drip-grad)" />
+                <ellipse cx="362" cy="30" rx="2" ry="15" fill="url(#chrome-glint-grad)" />
+                <path d="M530,0 C535,18 532,37 538,47 C541,52 547,50 546,42 C545,30 540,16 545,0 Z" fill="url(#chrome-drip-grad)" />
+              </svg>
+            </span>
+          </h2>
+        </div>
+
+        <p class="contact-whisper reveal-fluid">
+          Przełóżmy złożoność Twojego biznesu na płynną formę oprogramowania.
+        </p>
+
+        <p id="contact-topic" class="contact-topic" hidden></p>
+
+        <div class="contact-sculpture reveal-fluid">
+          <a href="mailto:kontakt@aeroxlabs.pl" class="ferro-cta">
+            <span class="ferro-cta-label">kontakt@aeroxlabs.pl</span>
+          </a>
+          <button type="button" class="copy-trigger" data-email="kontakt@aeroxlabs.pl">
+            KOPIUJ ADRES
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-rule" aria-hidden="true"></div>
+      <div class="footer-inner">
+        <span>© 2026 AEROX LABS</span>
+        <span class="footer-mid">WARSAW / GLOBAL</span>
+        <a href="#hero" class="back-top">↑ POWRÓT DO NIEBA</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
